@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Appointment Registration — Accessibility Demo</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- Speaking indicator (fixed, top-center) -->
+<div id="speaking-indicator" role="status" aria-live="polite">
+  <div class="pulse-dot"></div>
+  <span>Audio guidance playing…</span>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- ── Header ── -->
+  <header class="site-header">
+    <span class="logo-icon" aria-hidden="true">🏥</span>
+    <div>
+      <h1>Patient Appointment Registration</h1>
+      <p>Accessibility-Assisted Form — Audio guidance enabled</p>
+    </div>
+  </header>
+
+  <!-- ── Accessibility Status Bar ── -->
+  <div id="accessibility-bar" role="alert" aria-live="polite">
+    <span class="bar-icon" aria-hidden="true">🔊</span>
+    <span id="bar-text">Initializing… Please allow camera access for emotion-aware assistance.</span>
+  </div>
+
+  <!-- ── Progress Bar ── -->
+  <div class="progress-wrapper" aria-label="Form completion progress">
+    <p class="progress-label">Form Progress: 0% complete (0 of 7 fields)</p>
+    <div class="progress-bar-outer" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-bar-inner" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <!-- ── Main Form ── -->
+  <main>
+    <form id="appointment-form" action="/submit" method="POST" novalidate>
+
+      <!-- Section 1: Personal Information -->
+      <section class="form-section" aria-labelledby="section-personal">
+        <h2 class="section-title" id="section-personal">
+          <span class="section-icon" aria-hidden="true">👤</span>
+          Personal Information
+        </h2>
+
+        <!-- Full Name -->
+        <div class="field-group">
+          <label for="name">
+            Full Name <span class="required" aria-label="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            data-field="name"
+            placeholder="e.g. Margaret Johnson"
+            autocomplete="name"
+            required
+            aria-required="true"
+            aria-describedby="name-help"
+            tabindex="1"
+          />
+          <div class="field-help" id="name-help">
+            <span class="help-icon" aria-hidden="true">💡</span>
+            <span>Enter your first and last name as it appears on your ID.</span>
+          </div>
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="field-group">
+          <label for="dob">
+            Date of Birth <span class="required" aria-label="required">*</span>
+            <span class="hint">(MM/DD/YYYY)</span>
+          </label>
+          <input
+            type="date"
+            id="dob"
+            name="dob"
+            data-field="dob"
+            required
+            aria-required="true"
+            aria-describedby="dob-help"
+            tabindex="2"
+          />
+          <div class="field-help" id="dob-help">
+            <span class="help-icon" aria-hidden="true">💡</span>
+            <span>Your date of birth helps us locate your medical records.</span>
+          </div>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="field-group">
+          <label for="phone">
+            Phone Number <span class="required" aria-label="required">*</span>
+          </label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            data-field="phone"
+            placeholder="e.g. 555-123-4567"
+            autocomplete="tel"
+            required
+            aria-required="true"
+            aria-describedby="phone-help"
+            tabindex="3"
+          />
+          <div class="field-help" id="phone-help">
+            <span class="help-icon" aria-hidden="true">💡</span>
+            <span>Include area code. We'll use this to confirm your appointment.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Appointment Details -->
+      <section class="form-section" aria-labelledby="section-appt">
+        <h2 class="section-title" id="section-appt">
+          <span class="section-icon" aria-hidden="true">📅</span>
+          Appointment Details
+        </h2>
+
+        <!-- Doctor / Department -->
+        <div class="field-group">
+          <label for="doctor">
+            Doctor / Department <span class="required" aria-label="required">*</span>
+          </label>
+          <select
+            id="doctor"
+            name="doctor"
+            data-field="doctor"
+            required
+            aria-required="true"
+            aria-describedby="doctor-help"
+            tabindex="4"
+          >
+            <option value="" disabled selected>— Select a doctor or department —</option>
+            <optgroup label="General Practice">
+              <option value="Dr. Sarah Williams (General Practice)">Dr. Sarah Williams — General Practice</option>
+              <option value="Dr. James Carter (General Practice)">Dr. James Carter — General Practice</option>
+            </optgroup>
+            <optgroup label="Specialists">
+              <option value="Dr. Emily Chen (Cardiology)">Dr. Emily Chen — Cardiology</option>
+              <option value="Dr. Robert Adams (Orthopedics)">Dr. Robert Adams — Orthopedics</option>
+              <option value="Dr. Lisa Martinez (Neurology)">Dr. Lisa Martinez — Neurology</option>
+              <option value="Dr. David Thompson (Dermatology)">Dr. David Thompson — Dermatology</option>
+            </optgroup>
+            <optgroup label="Departments">
+              <option value="Radiology Department">Radiology Department</option>
+              <option value="Laboratory / Blood Tests">Laboratory / Blood Tests</option>
+              <option value="Physical Therapy">Physical Therapy</option>
+            </optgroup>
+          </select>
+          <div class="field-help" id="doctor-help">
+            <span class="help-icon" aria-hidden="true">💡</span>
+            <span>Click the list and choose your preferred doctor or department.</span>
+          </div>
+        </div>
+
+        <!-- Appointment Date -->
+        <div class="field-group">
+          <label for="appt_date">
+            Preferred Date <span class="required" aria-label="required">*</span>
+          </label>
+          <input
+            type="date"
+            id="appt_date"
+            name="appt_date"
+            data-field="appt_date"
+            required
+            aria-required="true"
+            aria-describedby="appt-date-help"
+            tabindex="5"
+          />
+          <div class="field-help" id="appt-date-help">
+            <span class="help-icon" aria-hidden="true">💡</span>
+            <span>Click the calendar icon to select a date for your visit.</span>
+          </div>
+        </div>
+
+        <!-- Appointment Time -->
+        <div class="field-group">
+          <label for="appt_time">
+            Preferred Time <span class="required" aria-label="required">*</span>
+          </label>
+          <select
+            id="appt_time"
+            name="appt_time"
+            data-field="appt_time"
+            required
+            aria-required="true"
+            aria-describedby="appt-time-help"
+            tabindex="6"
+          >
+            <option value="" disabled selected>— Select a time slot —</option>
+            <optgroup label="Morning">
+              <option value="08:00 AM">8:00 AM</option>
+              <option value="08:30 AM">8:30 AM</option>
+              <option value="09:00 AM">9:00 AM</option>
+              <option value="09:30 AM">9:30 AM</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="10:30 AM">10:30 AM</option>
+              <option value="11:00 AM">11:00 AM</option>
+              <option value="11:30 AM">11:30 AM</option>
+            </optgroup>
+            <optgroup label="Afternoon">
+              <option value="01:00 PM">1:00 PM</option>
+              <option value="01:30 PM">1:30 PM</option>
+              <option value="02:00 PM">2:00 PM</option>
+              <option value="02:30 PM">2:30 PM</option>
+              <option value="03:00 PM">3:00 PM</option>
+              <option value="03:30 PM">3:30 PM</option>
+              <option value="04:00 PM">4:00 PM</option>
+            </optgroup>
+          </select>
+          <div class="field-help" id="appt-time-help">
+            <span class="help-icon" aria-hidden="true">💡</span>
+            <span>Choose a morning or afternoon time that works best for you.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Visit Reason -->
+      <section class="form-section" aria-labelledby="section-reason">
+        <h2 class="section-title" id="section-reason">
+          <span class="section-icon" aria-hidden="true">📝</span>
+          Reason for Visit
+        </h2>
+
+        <div class="field-group">
+          <label for="reason">
+            Brief Description <span class="required" aria-label="required">*</span>
+          </label>
+          <textarea
+            id="reason"
+            name="reason"
+            data-field="reason"
+            placeholder="e.g. Routine annual check-up, knee pain, follow-up after blood test…"
+            required
+            aria-required="true"
+            aria-describedby="reason-help"
+            tabindex="7"
+          ></textarea>
+          <div class="field-help" id="reason-help">
+            <span class="help-icon" aria-hidden="true">💡</span>
+            <span>A short description (even just a few words) helps the doctor prepare for your visit.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" tabindex="8" aria-label="Submit appointment request">
+          <span aria-hidden="true">✅</span> Submit Appointment
+        </button>
+        <button type="reset" class="btn btn-secondary" tabindex="9" aria-label="Clear all fields and start over">
+          <span aria-hidden="true">🔄</span> Start Over
+        </button>
+      </div>
+
+    </form>
+  </main>
+
+</div><!-- /.page-wrapper -->
+
+<!-- ── Emotion Detection Panel (fixed, bottom-right) ── -->
+<aside id="emotion-panel" aria-label="Emotion detection camera">
+  <div id="camera-container">
+    <video id="camera-video" autoplay muted playsinline aria-hidden="true"></video>
+    <div id="camera-overlay" aria-hidden="true">
+      Requesting camera access…
+    </div>
+  </div>
+  <div id="emotion-info">
+    <div id="emotion-label">Current Emotion</div>
+    <div id="emotion-badge" class="neutral" role="status" aria-live="polite">
+      <span>😐</span> Neutral
+    </div>
+  </div>
+  <button id="camera-toggle-btn" aria-label="Toggle camera on or off">Turn Camera Off</button>
+</aside>
+
+<!-- Hidden canvas used for frame capture (not visible) -->
+<canvas id="capture-canvas" style="display:none;" aria-hidden="true"></canvas>
+
+<!-- Socket.IO client library (served by Flask-SocketIO) -->
+<script src="/socket.io/socket.io.js"></script>
+<script src="/static/js/main.js"></script>
+
+</body>
+</html>
