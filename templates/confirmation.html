@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointment Confirmed — Accessibility Demo</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <header class="site-header">
+    <span class="logo-icon" aria-hidden="true">🏥</span>
+    <div>
+      <h1>Patient Appointment Registration</h1>
+      <p>Accessibility-Assisted Form — Audio guidance enabled</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="confirmation-card" role="main" aria-labelledby="confirm-heading">
+      <div class="check-icon" aria-hidden="true">✅</div>
+      <h2 id="confirm-heading">Appointment Request Received!</h2>
+      <p>Thank you, <strong>{{ data.name }}</strong>. Your appointment request has been submitted successfully.</p>
+      <p>Our team will contact you at <strong>{{ data.phone }}</strong> to confirm the details.</p>
+
+      <dl class="confirmation-details">
+        <dt>Patient Name</dt>
+        <dd>{{ data.name }}</dd>
+
+        <dt>Date of Birth</dt>
+        <dd>{{ data.dob }}</dd>
+
+        <dt>Phone Number</dt>
+        <dd>{{ data.phone }}</dd>
+
+        <dt>Doctor / Department</dt>
+        <dd>{{ data.doctor }}</dd>
+
+        <dt>Preferred Date</dt>
+        <dd>{{ data.appt_date }}</dd>
+
+        <dt>Preferred Time</dt>
+        <dd>{{ data.appt_time }}</dd>
+
+        <dt>Reason for Visit</dt>
+        <dd>{{ data.reason }}</dd>
+      </dl>
+
+      <div class="form-actions" style="justify-content: center;">
+        <a href="/" class="btn btn-primary" aria-label="Register another appointment">
+          <span aria-hidden="true">➕</span> Register Another Appointment
+        </a>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script>
+  // Read confirmation aloud when page loads
+  window.addEventListener("load", function () {
+    if ("speechSynthesis" in window) {
+      setTimeout(function () {
+        var msg = new SpeechSynthesisUtterance(
+          "Your appointment has been successfully submitted. " +
+          "We will contact you to confirm your appointment details. Thank you!"
+        );
+        msg.rate = 0.88;
+        msg.volume = 1.0;
+        window.speechSynthesis.speak(msg);
+      }, 800);
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,475 @@
+/* =========================================================
+   Emotion-Aware Accessibility Demo — Elderly-Friendly CSS
+   High contrast, large fonts, clear focus indicators
+   ========================================================= */
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 20px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1a1a2e;
+  background: #f0f4f8;
+  min-height: 100vh;
+}
+
+/* ---------- Layout ---------- */
+.page-wrapper {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: #0d47a1;
+  color: #fff;
+  padding: 20px 28px;
+  border-radius: 12px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.site-header .logo-icon {
+  font-size: 2.2rem;
+}
+
+.site-header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.site-header p {
+  font-size: 0.9rem;
+  opacity: 0.88;
+  margin-top: 4px;
+}
+
+/* ---------- Accessibility Status Bar ---------- */
+#accessibility-bar {
+  background: #e8f5e9;
+  border: 2px solid #2e7d32;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: #1b5e20;
+  transition: background 0.4s, border-color 0.4s;
+}
+
+#accessibility-bar.alert {
+  background: #fff8e1;
+  border-color: #f9a825;
+  color: #5d4037;
+}
+
+#accessibility-bar .bar-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+#accessibility-bar #bar-text {
+  flex: 1;
+}
+
+/* ---------- Emotion Badge ---------- */
+#emotion-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 220px;
+  background: #fff;
+  border: 2px solid #ccc;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+  overflow: hidden;
+  z-index: 1000;
+}
+
+#camera-container {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  background: #111;
+}
+
+#camera-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scaleX(-1); /* mirror */
+}
+
+#camera-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 0.75rem;
+  text-align: center;
+  padding: 8px;
+  background: rgba(0,0,0,0.5);
+}
+
+#emotion-info {
+  padding: 10px 14px;
+}
+
+#emotion-label {
+  font-size: 0.78rem;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+#emotion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  background: #e0e0e0;
+  color: #333;
+  transition: background 0.4s, color 0.4s;
+}
+
+#emotion-badge.happy    { background: #c8e6c9; color: #1b5e20; }
+#emotion-badge.neutral  { background: #e3f2fd; color: #0d47a1; }
+#emotion-badge.frustrated { background: #fff3e0; color: #bf360c; }
+#emotion-badge.angry    { background: #ffcdd2; color: #b71c1c; }
+
+#camera-toggle-btn {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  font-size: 0.78rem;
+  background: #0d47a1;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#camera-toggle-btn:hover { background: #1565c0; }
+
+/* ---------- Progress Bar ---------- */
+.progress-wrapper {
+  margin-bottom: 28px;
+}
+
+.progress-label {
+  font-size: 0.88rem;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.progress-bar-outer {
+  background: #ddd;
+  border-radius: 20px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.progress-bar-inner {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #0d47a1, #1976d2);
+  transition: width 0.5s ease;
+}
+
+/* ---------- Form Sections ---------- */
+.form-section {
+  background: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 14px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  transition: border-color 0.3s;
+}
+
+.form-section:focus-within {
+  border-color: #1976d2;
+}
+
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0d47a1;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e3f2fd;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-icon {
+  font-size: 1.4rem;
+}
+
+/* ---------- Form Fields ---------- */
+.field-group {
+  margin-bottom: 22px;
+}
+
+.field-group:last-child {
+  margin-bottom: 0;
+}
+
+label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+label .required {
+  color: #c62828;
+  margin-left: 4px;
+}
+
+label .hint {
+  font-weight: 400;
+  color: #666;
+  font-size: 0.82rem;
+  margin-left: 6px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #1a1a2e;
+  background: #fafafa;
+  border: 3px solid #bdbdbd;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+input[type="time"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #0d47a1;
+  box-shadow: 0 0 0 4px rgba(13, 71, 161, 0.18);
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%230d47a1' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 32px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: inherit;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  min-height: 58px;
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: #0d47a1;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(13,71,161,0.3);
+}
+
+.btn-primary:hover {
+  background: #1565c0;
+  box-shadow: 0 4px 14px rgba(13,71,161,0.4);
+}
+
+.btn-primary:focus {
+  outline: 4px solid #82b1ff;
+  outline-offset: 2px;
+}
+
+.btn-secondary {
+  background: #f5f5f5;
+  color: #0d47a1;
+  border: 2px solid #0d47a1;
+}
+
+.btn-secondary:hover {
+  background: #e3f2fd;
+}
+
+.form-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+/* ---------- Help Tooltip ---------- */
+.field-help {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: #555;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.field-help .help-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ---------- Audio Speaking Indicator ---------- */
+#speaking-indicator {
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a237e;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  z-index: 2000;
+  align-items: center;
+  gap: 10px;
+}
+
+#speaking-indicator.visible {
+  display: flex;
+}
+
+.pulse-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #82b1ff;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+/* ---------- Confirmation Page ---------- */
+.confirmation-card {
+  background: #fff;
+  border: 3px solid #2e7d32;
+  border-radius: 16px;
+  padding: 40px 36px;
+  text-align: center;
+}
+
+.confirmation-card .check-icon {
+  font-size: 4rem;
+  color: #2e7d32;
+}
+
+.confirmation-card h2 {
+  font-size: 1.6rem;
+  color: #1b5e20;
+  margin: 16px 0 10px;
+}
+
+.confirmation-card p {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.confirmation-details {
+  background: #f1f8e9;
+  border-radius: 10px;
+  padding: 20px 24px;
+  text-align: left;
+  margin: 24px 0;
+}
+
+.confirmation-details dt {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 14px;
+}
+
+.confirmation-details dt:first-child {
+  margin-top: 0;
+}
+
+.confirmation-details dd {
+  font-size: 1rem;
+  color: #1a1a2e;
+  margin-top: 2px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  html { font-size: 18px; }
+  .page-wrapper { padding: 16px 12px 80px; }
+  .form-section { padding: 20px 18px; }
+  #emotion-panel { width: 180px; bottom: 10px; right: 10px; }
+  #camera-container { height: 120px; }
+  .site-header h1 { font-size: 1.3rem; }
+}
